@@ -1,5 +1,6 @@
 package dao;
 
+import modelo.Alumno;
 import modelo.Curso;
 
 import java.sql.*;
@@ -56,5 +57,27 @@ public class CursoDAO {
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
+
+    public List<Alumno> obtenerAlumnosDeCursoPorId(int id) {
+        List<Alumno> alumnos = new ArrayList<>();
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+            String sql = "select * from alumnos where id_curso = ?";
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int idd = rs.getInt("id");
+                String nombre = rs.getString("nombre");
+                int edad = rs.getInt("edad");
+                int id_curso = rs.getInt("id_curso");
+                Curso c = obtenerCurso(id_curso);
+                Alumno a = new Alumno(idd, nombre, edad, c);
+                alumnos.add(a);
+            }
+        } catch (Exception e)  {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return alumnos;
     }
 }
