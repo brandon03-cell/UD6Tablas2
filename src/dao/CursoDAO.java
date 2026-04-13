@@ -46,4 +46,8 @@ public class CursoDAO {
         }
         return c;
     }
+
+    public void insetarCurso(Curso c) {
+
+    }
 }
