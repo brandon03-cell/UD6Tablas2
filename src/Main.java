@@ -1,9 +1,10 @@
 import dao.CursoDAO;
+import modelo.Alumno;
 import modelo.Curso;
 
 public class Main {
     public static void main(String[] args) {
-        insertarCurso();
+        insertarAlumno();
     }
 
     public static void obtenerCurso(){
@@ -15,5 +16,11 @@ public class Main {
         CursoDAO cursoDAO = new CursoDAO();
         Curso c = new Curso(0, "BBDD");
         cursoDAO.insetarCurso(c);
+    }
+
+    public static void insertarAlumno(){
+        CursoDAO cursoDAO = new CursoDAO();
+        Curso c = new Curso(3, "BBDD");
+        Alumno a = new Alumno
     }
 }
