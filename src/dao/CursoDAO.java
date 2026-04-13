@@ -48,6 +48,13 @@ public class CursoDAO {
     }
 
     public void insetarCurso(Curso c) {
-
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+            String sql = "insert into cursos (nombre) values (?)";
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, c.getNombre());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }
